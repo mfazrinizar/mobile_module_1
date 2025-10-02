@@ -1,4 +1,4 @@
-package com.example.mobile_computing
+package com.mobile.wisataku
 
 import io.flutter.embedding.android.FlutterActivity
 
