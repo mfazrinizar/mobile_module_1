@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:wisataku/wisataku.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,7 +22,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Wiraku App',
       theme: ThemeData(
-        fontFamily: 'Roboto',
+        fontFamily: 'Poppy',
       ),
       debugShowCheckedModeBanner: false,
       home: HeroDetailScreen(
@@ -112,6 +113,17 @@ class HeroDetailScreen extends StatelessWidget {
     final isHomeScreen = Navigator.canPop(context) == false;
 
     return Scaffold(
+      floatingActionButtonLocation: FloatingActionButtonLocation.endTop,
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const WisataScreen(),
+          ),
+        ),
+        backgroundColor: Colors.transparent,
+        foregroundColor: Colors.transparent,
+      ),
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Column(
@@ -396,3 +408,15 @@ class HeroDetailScreen extends StatelessWidget {
     );
   }
 }
+
+// Color _getColorFromHex(String hexColor) {
+//   // Remove # if present
+//   hexColor = hexColor.replaceAll('#', '');
+
+//   // Add opacity if not provided (assuming full opacity)
+//   if (hexColor.length == 6) {
+//     hexColor = 'FF$hexColor';
+//   }
+
+//   return Color(int.parse(hexColor, radix: 16));
+// }
